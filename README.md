@@ -7,7 +7,7 @@
 
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 ![Verified](https://img.shields.io/badge/last_verified-2026--12--29-blue)
-![Repos](https://img.shields.io/badge/repos_verified-24%2F24-informational)
+![Repos](https://img.shields.io/badge/repos_verified-30%2F30-informational)
 
 不是虚拟机、不是远程串流、不是模拟器——Apple 的 XNU 内核直接跑在骁龙硬件上。
 

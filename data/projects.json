@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-29T14:28:13+0800",
   "source": "GitHub REST API (unauthenticated)",
-  "count": 24,
+  "count": 30,
   "projects": [
     {
       "repo": "UniXNU/UniXNU",
@@ -338,6 +338,90 @@
       "latest_release": null,
       "verified": true,
       "description": "Mainline Linux + Ubuntu integration for Xiaomi Pad 8 Pro (piano, SM8750P)"
+    },
+    {
+      "repo": "Snapintosh/q1n1",
+      "url": "https://github.com/Snapintosh/q1n1",
+      "category": "boot",
+      "note": "m1n1 重定向到骁龙笔记本：ExitBootServices 之后的 EL2 入口",
+      "stars": 41,
+      "pushed": "2026-10-25",
+      "language": "Python",
+      "license": "MIT",
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "m1n1 retargeted to a Snapdragon laptop: EL2 after ExitBootServices on the ASUS Zenbook A16, serving m1n1's proxy protocol over q1n1's own USB stack"
+    },
+    {
+      "repo": "Snapintosh/SnapMetal",
+      "url": "https://github.com/Snapintosh/SnapMetal",
+      "category": "gpu",
+      "note": "Adreno X2-90 的 Metal 驱动插件（Snapintosh 路线）",
+      "stars": 5,
+      "pushed": "2026-10-25",
+      "language": "Objective-C",
+      "license": "MIT",
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "Metal driver plug-in for the Adreno X2-90 (AdrenoMetal.bundle)"
+    },
+    {
+      "repo": "Snapintosh/SnapAdreno",
+      "url": "https://github.com/Snapintosh/SnapAdreno",
+      "category": "gpu",
+      "note": "Adreno X2-90 IOGPU 与显示内核驱动",
+      "stars": 1,
+      "pushed": "2026-10-25",
+      "language": "C++",
+      "license": "MIT",
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "Adreno X2-90 IOGPU and display kernel driver for Snapintosh"
+    },
+    {
+      "repo": "Snapintosh/SnapI2CHID",
+      "url": "https://github.com/Snapintosh/SnapI2CHID",
+      "category": "driver",
+      "note": "I2C-HID 键盘、触控板与 precise touchpad 驱动",
+      "stars": 1,
+      "pushed": "2026-10-24",
+      "language": "C",
+      "license": "MIT",
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "I2C-HID keyboard, touchpad and precision-touchpad driver for Snapintosh"
+    },
+    {
+      "repo": "Snapintosh/SnapQCC2072",
+      "url": "https://github.com/Snapintosh/SnapQCC2072",
+      "category": "driver",
+      "note": "高通 QCC2072 Wi-Fi 驱动（开发中）",
+      "stars": 1,
+      "pushed": "2026-10-23",
+      "language": "C",
+      "license": "MIT",
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "Qualcomm QCC2072 Wi-Fi driver for Snapintosh (work in progress)"
+    },
+    {
+      "repo": "yzddmr6/apfsprogs",
+      "url": "https://github.com/yzddmr6/apfsprogs",
+      "category": "tool",
+      "note": "实验性 APFS 工具（Linux 侧）",
+      "stars": 0,
+      "pushed": "2026-11-29",
+      "language": null,
+      "license": null,
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "Experimental APFS tools for linux"
     }
   ]
 }
