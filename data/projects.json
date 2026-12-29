@@ -1,6 +1,6 @@
 {
   "source": "GitHub REST API",
-  "count": 44,
+  "count": 46,
   "projects": [
     {
       "repo": "UniXNU/UniXNU",
@@ -617,6 +617,34 @@
       "latest_release": null,
       "verified": true,
       "description": "UniXNU for marble (Redmi Note 12 Turbo)"
+    },
+    {
+      "repo": "melvincarroz/ios-hyper",
+      "url": "https://github.com/melvincarroz/ios-hyper",
+      "category": "phone-ios",
+      "note": "小米 17 Pro Max 原生运行 iOS 27（手机线）",
+      "stars": 201,
+      "pushed": "2026-12-29",
+      "language": "C",
+      "license": null,
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "iOS 27 on the Xiaomi 17 Pro Max"
+    },
+    {
+      "repo": "qiumochen/UniXNU-zizhan",
+      "url": "https://github.com/qiumochen/UniXNU-zizhan",
+      "category": "phone-ios",
+      "note": "小米 MIX Fold 2（zizhan，SM8475）内屏 iPadOS 18.7.10 + Adreno 730，派生自 UniXNU-pong",
+      "stars": 4,
+      "pushed": "2026-12-22",
+      "language": "Python",
+      "license": "NOASSERTION",
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "UniXNU device support for the Xiaomi MIX Fold 2 (zizhan, SM8475): iPadOS 18.7.10 on the inner screen with touch and Adreno 730 rendering. Derived from UniXNU-pong."
     }
   ],
   "verified": 44

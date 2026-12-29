@@ -108,14 +108,16 @@
 | [Droid-VM-UniXNU/macOS-DroidVM](https://github.com/Droid-VM-UniXNU/macOS-DroidVM) | Gunyah 客户机 | macOS 27 作为 DroidVM（Gunyah 上的 crosvm）客户机运行，含内核、原生 kext、Metal 插件与启动工具。MIT |
 | [RanPray/Androi](https://github.com/RanPray/Androi) | App 内运行 | Rust 编写，在普通 App 内运行 iOS，免 root、免模拟器。GPL-3.0 |
 
-### 延伸：手机线（iOS）
+### 延伸：手机线（iOS / iPadOS）
 
-平板刷 macOS 之外，同一批人也在往手机上推 iOS，以下为 UniXNU 官方组织的设备仓库：
+平板刷 macOS 之外，同一批人也在往手机上推 iOS / iPadOS。下表含 UniXNU 官方组织仓库与社区移植：
 
 | 项目 | 设备 |
 | --- | --- |
 | [UniXNU/UniXNU-fuxi](https://github.com/UniXNU/UniXNU-fuxi) | 小米 13（fuxi，SM8550）iOS 27 |
 | [UniXNU/UniXNU-marble](https://github.com/UniXNU/UniXNU-marble) | Redmi Note 12 Turbo（marble） |
+| [melvincarroz/ios-hyper](https://github.com/melvincarroz/ios-hyper) | 小米 17 Pro Max，iOS 27 |
+| [qiumochen/UniXNU-zizhan](https://github.com/qiumochen/UniXNU-zizhan) | 小米 MIX Fold 2（zizhan，SM8475），内屏 iPadOS 18.7.10 + Adreno 730，派生自 UniXNU-pong |
 
 ## GPU 驱动
 
