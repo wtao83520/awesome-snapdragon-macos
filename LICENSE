@@ -1,0 +1,17 @@
+# License
+
+本仓库的**内容**（README、docs、data 中的整理与描述）采用
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+许可：你可以共享与改编，但必须署名并注明changes。
+
+官方全文：<https://creativecommons.org/licenses/by/4.0/legalcode.txt>
+
+## 不适用本许可证的部分
+
+- **代码与镜像**：`data/projects.json` 中收录的各个上游项目，各自的代码遵循**其自身仓库的许可证**，与本仓库无关。部分仓库没有 LICENSE 文件（见 [docs/VERIFICATION.md](docs/VERIFICATION.md) 中标注「无」的条目），这类项目的复用与二次分发法律状态不明确，使用前请自行判断。
+- **Apple 相关**：macOS、XNU 之外的 Apple 软件与商标受 Apple 条款约束；XNU 内核本身遵循其上游 Apache 许可。本仓库不分发任何 Apple 系统文件。
+- **商标**：Apple、macOS、iPhone、iPad 等商标归 Apple Inc.；Qualcomm、Snapdragon、Adreno 归 Qualcomm Incorporated；一加、OPPO、小米、联想等商标归各自持有者。本仓库与上述各方均无关联。
+
+## 不收录的内容
+
+本仓库**不收录**镜像站、网盘、预编译安装包与收款链接，因此不存在由此类分发带来的许可问题。原因见 [docs/VERIFICATION.md](docs/VERIFICATION.md) 中 UniXNU 官方声明部分。
