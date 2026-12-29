@@ -158,7 +158,9 @@ def main() -> int:
         if rate_limited:
             print("\n限速导致本次核实不完整，跳过写回，保留上一次的完整数据。")
         else:
-            meta["generated_at"] = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+            # 故意不写 generated_at：它每次都变，会让 CI 在数据毫无变化时也提交一次，
+            # 一年下来就是 365 个噪音提交。刷新时间由 git log 与 Actions 运行记录体现。
+            meta.pop("generated_at", None)
             meta["count"] = len(projects)
             meta["verified"] = ok
             DATA.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n",

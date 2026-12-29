@@ -1,5 +1,4 @@
 {
-  "generated_at": "2026-12-29T06:59:23+00:00",
   "source": "GitHub REST API (unauthenticated)",
   "count": 44,
   "projects": [
@@ -8,7 +7,7 @@
       "url": "https://github.com/UniXNU/UniXNU",
       "category": "framework",
       "note": "ARM64 非苹果硬件跑 Darwin/XNU 的通用框架（UEFI 引导、设备树、KCollection、XNU 补丁）",
-      "stars": 4466,
+      "stars": 4467,
       "pushed": "2026-12-29",
       "language": "Python",
       "license": "NOASSERTION",
@@ -568,7 +567,7 @@
       "url": "https://github.com/tiann/iDroid",
       "category": "ios-app",
       "note": "⚠️ 路线不同：在普通 App 内原生运行未修改的 iOS / iPadOS / macOS / watchOS / tvOS，免 root、免模拟",
-      "stars": 22873,
+      "stars": 22874,
       "pushed": "2026-12-29",
       "language": "C++",
       "license": "GPL-3.0",
