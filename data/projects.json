@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:57:43+08:00",
+  "generated_at": "2026-12-29T06:59:23+00:00",
   "source": "GitHub REST API (unauthenticated)",
   "count": 44,
   "projects": [
@@ -22,7 +22,7 @@
       "url": "https://github.com/yzddmr6/onepluspad-2pro-macos",
       "category": "tablet",
       "note": "一加平板 2 Pro / OPPO Pad 4 Pro / OnePlus Pad 3 原生 macOS，完成度最高",
-      "stars": 3474,
+      "stars": 3473,
       "pushed": "2026-12-29",
       "language": "C++",
       "license": "NOASSERTION",
@@ -260,7 +260,7 @@
       "url": "https://github.com/chenyuhao0628/legion-y700-gen4-macos",
       "category": "tablet",
       "note": "拯救者 Y700 四代原生 macOS，免解 BL",
-      "stars": 88,
+      "stars": 89,
       "pushed": "2026-12-29",
       "language": "Python",
       "license": "NOASSERTION",
@@ -568,7 +568,7 @@
       "url": "https://github.com/tiann/iDroid",
       "category": "ios-app",
       "note": "⚠️ 路线不同：在普通 App 内原生运行未修改的 iOS / iPadOS / macOS / watchOS / tvOS，免 root、免模拟",
-      "stars": 22872,
+      "stars": 22873,
       "pushed": "2026-12-29",
       "language": "C++",
       "license": "GPL-3.0",
