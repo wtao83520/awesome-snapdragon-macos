@@ -45,6 +45,8 @@
 
 > **选型提示**：UniXNU 采用「共享上游核心 → SoC 通用层 → 单板仓库」分层模型。官方明确不认可把多个上游仓库拷贝、改名、合并成单机 monorepo 的做法，因为那样公共修复无法回流到其他设备。挑项目时，**是否保留 fork 关系、是否复用上游**是一个值得看的健康度指标。
 
+> **相关技术路线（Apple 硬件，不计入条目）**：[nfzerox/macOSOniPad](https://github.com/nfzerox/macOSOniPad) 在 iPad Pro 11 英寸（A12Z）上裸金属运行 macOS，其 Credits 明确写明受 UniXNU 启发；同族还有 [CelestialSayuki/refract](https://github.com/CelestialSayuki/refract)（把新版 iOS / macOS 搬到老 Apple 硬件）与 [Pauli1Go/a12z-linux](https://github.com/Pauli1Go/a12z-linux)（同机型跑 Debian 13）。这些跑在 Apple 自研芯片上，与本仓库的骁龙定位不同，因此只作指路、不进表格与数据文件。
+
 ## 平板
 
 ### 一加 / OPPO 系
