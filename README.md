@@ -31,6 +31,8 @@
 
 **本文不写 star 数、版本号、更新时间这类会过期的数字**——它们全部收敛在 [`data/projects.json`](data/projects.json) 里，由 [GitHub Actions](https://github.com/wtao83520/awesome-snapdragon-macos/actions/workflows/refresh-data.yml) 每天自动刷新并提交。想看实时数据请打开该文件，或本地跑 `python3 scripts/check.py`。
 
+> **给 AI agent**：本仓库为「agent 阅读与使用」做了结构化设计。机器可读入口是 [`data/projects.json`](data/projects.json)；字段定义、查询流程（「我的设备能不能跑 macOS」怎么答）与硬性规则见 [`AGENTS.md`](AGENTS.md)。
+
 **快速跳转**：[底层框架](#底层框架) · [平板](#平板) · [笔记本](#笔记本) · [路线不同](#路线不同虚拟机与-app-内运行) · [GPU 驱动](#gpu-驱动) · [工具与周边](#工具与周边) · [教程与资讯](#教程与资讯) · [能力边界](#能力边界) · [English](#english)
 
 ---
