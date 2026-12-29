@@ -45,9 +45,17 @@ python3 scripts/check.py
 
 脚本会重新核实 `data/projects.json` 里的全部仓库，报告已失效、已归档、以及长期未更新的条目。**如果它报红，请先修再提 PR。**
 
-## 关于 star 数
+## 关于动态数据（重要）
 
-不要在 README 里手改 star 数——它们由 `data/projects.json` 的核实时间决定，会变。要更新就跑一次 `scripts/check.py`。
+**README 里不要写 star 数、版本号、更新时间、仓库体积。** 这些数字每天都在变，写进正文就等于写下一个会过期的错误信息。
+
+动态元数据只放在 `data/projects.json`，由 [GitHub Actions 每天自动刷新](.github/workflows/refresh-data.yml)。所以：
+
+- 新增条目时，`stars` / `pushed` / `latest_release` / `license` 这几个字段**填 `null` 或 `0` 就行**，CI 下一次运行会用 API 的真实值覆盖。
+- 你真正需要写好的是 `repo`、`url`、`category`、`note` 这几个**稳定字段**。
+- 想立刻拿到真实数据，本地跑 `python3 scripts/check.py --update`（需要 `GITHUB_TOKEN`，否则可能撞上限流）。
+
+判断项目是否还活跃，看 `data/projects.json` 的 `archived`、`pushed`、`license`、`verified` 四个字段，含义见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
 
 ## 行为准则
 

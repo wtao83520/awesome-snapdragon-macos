@@ -6,8 +6,7 @@
 **Awesome list of native macOS-on-Snapdragon ports, drivers & guides (experimental, unofficial)**
 
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-![Verified](https://img.shields.io/badge/last_verified-2026--12--29-blue)
-![Repos](https://img.shields.io/badge/repos_verified-44%2F44-informational)
+[![data refresh](https://img.shields.io/github/actions/workflow/status/wtao83520/awesome-snapdragon-macos/refresh-data.yml?label=data%20refresh)](https://github.com/wtao83520/awesome-snapdragon-macos/actions/workflows/refresh-data.yml)
 
 不是虚拟机、不是远程串流、不是模拟器——Apple 的 XNU 内核直接跑在骁龙硬件上。
 
@@ -28,7 +27,9 @@
 
 2026 年底，一批开发者把 macOS 的 XNU 内核原生移植到了高通骁龙平台上：平板（安卓机型）和笔记本（Windows on ARM 机型）都能开机直接进 macOS 桌面，能登录 Apple 账户、用 App Store 和 iCloud。
 
-这个仓库收录**能找到的全部相关开源项目、驱动、工具与教程**，并按「框架 / 平板 / 笔记本 / 路线不同 / GPU 驱动 / 工具 / 教程」分类。每个条目都经过 [GitHub API 实测核实](docs/VERIFICATION.md)，star 数与最近推送时间是快照。
+这个仓库收录**能找到的全部相关开源项目、驱动、工具与教程**，并按「框架 / 平板 / 笔记本 / 路线不同 / GPU 驱动 / 工具 / 教程」分类。每个条目都经过 [GitHub API 实测核实](docs/VERIFICATION.md)。
+
+**本文不写 star 数、版本号、更新时间这类会过期的数字**——它们全部收敛在 [`data/projects.json`](data/projects.json) 里，由 [GitHub Actions](https://github.com/wtao83520/awesome-snapdragon-macos/actions/workflows/refresh-data.yml) 每天自动刷新并提交。想看实时数据请打开该文件，或本地跑 `python3 scripts/check.py`。
 
 **快速跳转**：[底层框架](#底层框架) · [平板](#平板) · [笔记本](#笔记本) · [路线不同](#路线不同虚拟机与-app-内运行) · [GPU 驱动](#gpu-驱动) · [工具与周边](#工具与周边) · [教程与资讯](#教程与资讯) · [能力边界](#能力边界) · [English](#english)
 
@@ -38,9 +39,9 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| [UniXNU/UniXNU](https://github.com/UniXNU/UniXNU) ⭐4463 | **这个领域的地基**。让 Darwin/XNU 跑在非苹果 ARM64 硬件上的跨设备框架：UEFI 引导、Apple 设备树生成、Kernel Collection 链接、XNU 补丁、共享图形与外设驱动。相当于 ARM 黑苹果界的 OpenCore。文档站 [unixnu.com](https://unixnu.com) |
-| [UniXNU/UniXNU-sheng](https://github.com/UniXNU/UniXNU-sheng) ⭐338 | 小米平板 6S Pro（`sheng`）官方主线设备仓库，组织内维护 |
-| [lenzhang/UniXNU-xiaomipad8pro](https://github.com/lenzhang/UniXNU-xiaomipad8pro) ⭐200 | 小米平板 8 Pro（`piano`）设备仓库 |
+| [UniXNU/UniXNU](https://github.com/UniXNU/UniXNU) | **这个领域的地基**。让 Darwin/XNU 跑在非苹果 ARM64 硬件上的跨设备框架：UEFI 引导、Apple 设备树生成、Kernel Collection 链接、XNU 补丁、共享图形与外设驱动。相当于 ARM 黑苹果界的 OpenCore。文档站 [unixnu.com](https://unixnu.com) |
+| [UniXNU/UniXNU-sheng](https://github.com/UniXNU/UniXNU-sheng) | 小米平板 6S Pro（`sheng`）官方主线设备仓库，组织内维护 |
+| [lenzhang/UniXNU-xiaomipad8pro](https://github.com/lenzhang/UniXNU-xiaomipad8pro) | 小米平板 8 Pro（`piano`）设备仓库 |
 
 > **选型提示**：UniXNU 采用「共享上游核心 → SoC 通用层 → 单板仓库」分层模型。官方明确不认可把多个上游仓库拷贝、改名、合并成单机 monorepo 的做法，因为那样公共修复无法回流到其他设备。挑项目时，**是否保留 fork 关系、是否复用上游**是一个值得看的健康度指标。
 
@@ -50,39 +51,39 @@
 
 | 项目 | 设备 | 说明 |
 | --- | --- | --- |
-| [GuangYiDing/OPPO-Pad-Mini-macOS-Release](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release) ⭐4213 | OPPO Pad Mini（OPD2515，8.8 英寸 2.5K 144Hz OLED） | **本类 star 最高**。原生 macOS 27.3，iPadOS 级触控体验，含启动镜像与双系统指南；`v0.5.4`（日更节奏），release 带 `manifest.json.sig` 签名与 `SHA256SUMS`。⚠️ 仓库 91 MB（含二进制资源），clone 较慢 |
-| [yzddmr6/onepluspad-2pro-macos](https://github.com/yzddmr6/onepluspad-2pro-macos) ⭐3459 | 一加平板 2 Pro（OPD2413）/ OPPO Pad 4 Pro（OPD2409）/ OnePlus Pad 3（OPD2415） | **完成度天花板**。三型号共用一个 `installer.img`，自动识别；8/12/16 GB + 256/512 GB 均可装。macOS 27.3.1，`v1.0.1`（2026-12-29） |
-| [UniXNU/UniXNU-iceland](https://github.com/UniXNU/UniXNU-iceland) ⭐106 | OnePlus Pad 3 Pro（iceland / OPD2513，SM8850P） | **官方组织**维护的设备仓库，arm64e |
-| [breezeczz/UniXNU-caihong](https://github.com/breezeczz/UniXNU-caihong) ⭐70 | 一加平板 Pro（OPD2404 / caihong，SM8650） | 原生 16 KiB 页，Adreno 750 走 NativeMetal；与下面 `xin1104` 是**同一台机器的两条路线** |
-| [xin1104/oneplus-pad-pro-macos](https://github.com/xin1104/oneplus-pad-pro-macos) ⭐43 | 一加平板 Pro（OPD2404，骁龙 8 Gen 3） | 原生 16 KiB 内存页裸机运行，零 Vulkan 的 Adreno 750 Metal 3 硬件加速，144 Hz 内屏 + USB-C 外接双屏 |
+| [GuangYiDing/OPPO-Pad-Mini-macOS-Release](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release) | OPPO Pad Mini（OPD2515，8.8 英寸 2.5K 144Hz OLED） | 原生 macOS 27.3，iPadOS 级触控体验，含启动镜像与双系统指南；release 附带 `manifest.json.sig` 签名与 `SHA256SUMS` 校验 |
+| [yzddmr6/onepluspad-2pro-macos](https://github.com/yzddmr6/onepluspad-2pro-macos) | 一加平板 2 Pro（OPD2413）/ OPPO Pad 4 Pro（OPD2409）/ OnePlus Pad 3（OPD2415） | **完成度天花板**。三型号共用一个 `installer.img`，自动识别；8/12/16 GB + 256/512 GB 均可装。macOS 27.3.1 |
+| [UniXNU/UniXNU-iceland](https://github.com/UniXNU/UniXNU-iceland) | OnePlus Pad 3 Pro（iceland / OPD2513，SM8850P） | **官方组织**维护的设备仓库，arm64e |
+| [breezeczz/UniXNU-caihong](https://github.com/breezeczz/UniXNU-caihong) | 一加平板 Pro（OPD2404 / caihong，SM8650） | 原生 16 KiB 页，Adreno 750 走 NativeMetal；与下面 `xin1104` 是**同一台机器的两条路线** |
+| [xin1104/oneplus-pad-pro-macos](https://github.com/xin1104/oneplus-pad-pro-macos) | 一加平板 Pro（OPD2404，骁龙 8 Gen 3） | 原生 16 KiB 内存页裸机运行，零 Vulkan 的 Adreno 750 Metal 3 硬件加速，144 Hz 内屏 + USB-C 外接双屏 |
 | [zkrnb917813/onepluspad-2pro-macos-275g](https://github.com/zkrnb917813/onepluspad-2pro-macos-275g) | 同上（512 GB 机型） | 第三方：把默认「安卓 16 G + macOS 443 G」改成「安卓 275 G + macOS 184 G」的分区做法 |
 
 ### 小米系
 
 | 项目 | 设备 | 说明 |
 | --- | --- | --- |
-| [mccding/Snapdragon8Elite-Hackintosh](https://github.com/mccding/Snapdragon8Elite-Hackintosh) ⭐234 | 小米平板 8 Pro（SM8750） | 零转译 Metal 管线：`Metal(AIR) → NIR → IR3 → PM4` 直编，脱离 Turnip/Vulkan；120 Hz、完整蓝牙、AirDrop |
-| [lenzhang/UniXNU-xiaomipad8pro](https://github.com/lenzhang/UniXNU-xiaomipad8pro) ⭐200 | 小米平板 8 Pro | 见[底层框架](#底层框架) |
-| [iOSNJBrepo/macOS-uke](https://github.com/iOSNJBrepo/macOS-uke) ⭐182 | 小米平板 7（`uke`，SM7675） | macOS-uke 路线；⚠️ 最近推送 2026-11-08，**已约 7 周未更新** |
-| [zus12873/unixnu-huanmeng](https://github.com/zus12873/unixnu-huanmeng) ⭐61 | 小米平板 6S Pro | macOS 27.3 bring-up 工作区、文档、脚本与多仓库工具 |
-| [mccding/UniXNU-xiaomipad6spro](https://github.com/mccding/UniXNU-xiaomipad6spro) ⭐42 | 小米平板 6S Pro（sheng，SM8550） | 三系统持久冷启动：macOS / Debian / HyperOS |
-| [a414339491-source/xiaomi-pad6max-macos](https://github.com/a414339491-source/xiaomi-pad6max-macos) ⭐31 | 小米平板 6 Max 14 | 裸金属 macOS 27.3（UniXNU / XNU 12377），`v1.0.2` |
-| [fangjiejiee/xiaomi-pad-6pro-2-macos](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos) ⭐48 | 小米平板 6 Pro（`liuqin`，骁龙 8+ Gen 1） | 触屏、弹出式屏幕键盘、键盘保护套；机内安装与更新 |
-| [Lux12138/unixnu-nabu](https://github.com/Lux12138/unixnu-nabu) ⭐24 | 小米平板 5（nabu） | 设备仓库，经 GitHub Actions 构建 XNU 内核 |
+| [mccding/Snapdragon8Elite-Hackintosh](https://github.com/mccding/Snapdragon8Elite-Hackintosh) | 小米平板 8 Pro（SM8750） | 零转译 Metal 管线：`Metal(AIR) → NIR → IR3 → PM4` 直编，脱离 Turnip/Vulkan；120 Hz、完整蓝牙、AirDrop |
+| [lenzhang/UniXNU-xiaomipad8pro](https://github.com/lenzhang/UniXNU-xiaomipad8pro) | 小米平板 8 Pro | 见[底层框架](#底层框架) |
+| [iOSNJBrepo/macOS-uke](https://github.com/iOSNJBrepo/macOS-uke) | 小米平板 7（`uke`，SM7675） | macOS-uke 路线 |
+| [zus12873/unixnu-huanmeng](https://github.com/zus12873/unixnu-huanmeng) | 小米平板 6S Pro | macOS 27.3 bring-up 工作区、文档、脚本与多仓库工具 |
+| [mccding/UniXNU-xiaomipad6spro](https://github.com/mccding/UniXNU-xiaomipad6spro) | 小米平板 6S Pro（sheng，SM8550） | 三系统持久冷启动：macOS / Debian / HyperOS |
+| [a414339491-source/xiaomi-pad6max-macos](https://github.com/a414339491-source/xiaomi-pad6max-macos) | 小米平板 6 Max 14 | 裸金属 macOS 27.3（UniXNU / XNU 12377） |
+| [fangjiejiee/xiaomi-pad-6pro-2-macos](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos) | 小米平板 6 Pro（`liuqin`，骁龙 8+ Gen 1） | 触屏、弹出式屏幕键盘、键盘保护套；机内安装与更新 |
+| [Lux12138/unixnu-nabu](https://github.com/Lux12138/unixnu-nabu) | 小米平板 5（nabu） | 设备仓库，经 GitHub Actions 构建 XNU 内核 |
 
 ### 小屏掌机（拯救者 Y700）
 
 | 项目 | 设备 | 说明 |
 | --- | --- | --- |
-| [chenyuhao0628/legion-y700-gen4-macos](https://github.com/chenyuhao0628/legion-y700-gen4-macos) ⭐86 | 拯救者 Y700 四代（TB322FC） | **免解 Bootloader、保留原厂绿锁**，一键无损回安卓；Mac 或 Linux/WSL2 可直接用预编译套装组装，免 Docker/Xcode/KDK |
-| [MiaM1ku/Y700-5th-Gen-macOS](https://github.com/MiaM1ku/Y700-5th-Gen-macOS) ⭐50 | 拯救者 Y700 五代 | 裸金属 macOS 27.3，`v0.2.19` |
+| [chenyuhao0628/legion-y700-gen4-macos](https://github.com/chenyuhao0628/legion-y700-gen4-macos) | 拯救者 Y700 四代（TB322FC） | **免解 Bootloader、保留原厂绿锁**，一键无损回安卓；Mac 或 Linux/WSL2 可直接用预编译套装组装，免 Docker/Xcode/KDK |
+| [MiaM1ku/Y700-5th-Gen-macOS](https://github.com/MiaM1ku/Y700-5th-Gen-macOS) | 拯救者 Y700 五代 | 裸金属 macOS 27.3 |
 
 ### 其他品牌
 
 | 项目 | 设备 | 说明 |
 | --- | --- | --- |
-| [limingerf/UniXNU-tb710fu](https://github.com/limingerf/UniXNU-tb710fu) ⭐73 | 联想 TB710FU（SM8650Q-AB） | macOS 27 bring-up，锁定官方 UniXNU 版本 + GitHub Actions 构建。⚠️ **无 LICENSE 文件** |
-| [Jakjjeong/UniXNU-gts8wifi](https://github.com/Jakjjeong/UniXNU-gts8wifi) ⭐36 | 三星 Galaxy Tab S8（SM-X700） | 实验性 UniXNU 移植，含驱动与构建脚本 |
+| [limingerf/UniXNU-tb710fu](https://github.com/limingerf/UniXNU-tb710fu) | 联想 TB710FU（SM8650Q-AB） | macOS 27 bring-up，锁定官方 UniXNU 版本 + GitHub Actions 构建。⚠️ **无 LICENSE 文件** |
+| [Jakjjeong/UniXNU-gts8wifi](https://github.com/Jakjjeong/UniXNU-gts8wifi) | 三星 Galaxy Tab S8（SM-X700） | 实验性 UniXNU 移植，含驱动与构建脚本 |
 
 ## 笔记本
 
@@ -90,8 +91,8 @@
 
 | 项目 | 设备 | 说明 |
 | --- | --- | --- |
-| [Snapintosh/Snapintosh](https://github.com/Snapintosh/Snapintosh) ⭐1409 | 华硕 A16（骁龙 X2 Elite） | EL2 hypervisor 与工具链；配套 [SnapMetal](https://github.com/Snapintosh/SnapMetal)、[SnapAdreno](https://github.com/Snapintosh/SnapAdreno)、[SnapI2CHID](https://github.com/Snapintosh/SnapI2CHID)、[SnapQCC2072](https://github.com/Snapintosh/SnapQCC2072)（Wi-Fi）。⚠️ 最近推送 2026-10-25，**已约 2 个月未更新** |
-| [sqlsec/Snapdragon-Hackintosh](https://github.com/sqlsec/Snapdragon-Hackintosh) ⭐365 | 联想 Yoga Slim 7x（骁龙 X Elite） | 原生启动 macOS 27，触控屏与四扬声器可用 |
+| [Snapintosh/Snapintosh](https://github.com/Snapintosh/Snapintosh) | 华硕 A16（骁龙 X2 Elite） | EL2 hypervisor 与工具链；配套 [SnapMetal](https://github.com/Snapintosh/SnapMetal)、[SnapAdreno](https://github.com/Snapintosh/SnapAdreno)、[SnapI2CHID](https://github.com/Snapintosh/SnapI2CHID)、[SnapQCC2072](https://github.com/Snapintosh/SnapQCC2072)（Wi-Fi） |
+| [sqlsec/Snapdragon-Hackintosh](https://github.com/sqlsec/Snapdragon-Hackintosh) | 联想 Yoga Slim 7x（骁龙 X Elite） | 原生启动 macOS 27，触控屏与四扬声器可用 |
 
 ## 路线不同：虚拟机与 App 内运行
 
@@ -99,9 +100,9 @@
 
 | 项目 | 路线 | 说明 |
 | --- | --- | --- |
-| [tiann/iDroid](https://github.com/tiann/iDroid) ⭐22866 | App 内运行 | 在普通 App 里原生运行**未修改**的 iOS / iPadOS / macOS / watchOS / tvOS，免 root、免模拟。GPL-3.0。本合集里 star 最高的相关项目，但形态与「刷机」无关 |
-| [Droid-VM-UniXNU/macOS-DroidVM](https://github.com/Droid-VM-UniXNU/macOS-DroidVM) ⭐76 | Gunyah 客户机 | macOS 27 作为 DroidVM（Gunyah 上的 crosvm）客户机运行，含内核、原生 kext、Metal 插件与启动工具。MIT |
-| [RanPray/Androi](https://github.com/RanPray/Androi) ⭐30 | App 内运行 | Rust 编写，在普通 App 内运行 iOS，免 root、免模拟器。GPL-3.0 |
+| [tiann/iDroid](https://github.com/tiann/iDroid) | App 内运行 | 在普通 App 里原生运行**未修改**的 iOS / iPadOS / macOS / watchOS / tvOS，免 root、免模拟。GPL-3.0。本合集里 star 最高的相关项目，但形态与「刷机」无关 |
+| [Droid-VM-UniXNU/macOS-DroidVM](https://github.com/Droid-VM-UniXNU/macOS-DroidVM) | Gunyah 客户机 | macOS 27 作为 DroidVM（Gunyah 上的 crosvm）客户机运行，含内核、原生 kext、Metal 插件与启动工具。MIT |
+| [RanPray/Androi](https://github.com/RanPray/Androi) | App 内运行 | Rust 编写，在普通 App 内运行 iOS，免 root、免模拟器。GPL-3.0 |
 
 ### 延伸：手机线（iOS）
 
@@ -109,8 +110,8 @@
 
 | 项目 | 设备 |
 | --- | --- |
-| [UniXNU/UniXNU-fuxi](https://github.com/UniXNU/UniXNU-fuxi) ⭐40 | 小米 13（fuxi，SM8550）iOS 27 |
-| [UniXNU/UniXNU-marble](https://github.com/UniXNU/UniXNU-marble) ⭐18 | Redmi Note 12 Turbo（marble） |
+| [UniXNU/UniXNU-fuxi](https://github.com/UniXNU/UniXNU-fuxi) | 小米 13（fuxi，SM8550）iOS 27 |
+| [UniXNU/UniXNU-marble](https://github.com/UniXNU/UniXNU-marble) | Redmi Note 12 Turbo（marble） |
 
 ## GPU 驱动
 
@@ -118,22 +119,22 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| [yzddmr6/TurnipMetal](https://github.com/yzddmr6/TurnipMetal) ⭐26 | 一加平板 2 Pro 项目自用驱动：Adreno 上原生 Metal 4、硬件光线追踪、网格着色器；OpenGL / OpenCL / WebGPU / PyTorch / MLX / llama.cpp 同样走 GPU。`v1.0.0` |
+| [yzddmr6/TurnipMetal](https://github.com/yzddmr6/TurnipMetal) | 一加平板 2 Pro 项目自用驱动：Adreno 上原生 Metal 4、硬件光线追踪、网格着色器；OpenGL / OpenCL / WebGPU / PyTorch / MLX / llama.cpp 同样走 GPU |
 | [AristraHane/AetherMetal](https://github.com/AristraHane/AetherMetal) | 基于 Mesa Turnip 的 Adreno 原生 Metal 驱动，支持 Metal 3/4、Apple7 之前 GPU family、光追、mesh shader；AIR 直编到 Adreno 机器码，不经 Metal→Vulkan 转译层 |
-| [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal) ⭐46 | **官方组织**维护：独立 Native Metal → Adreno 740 驱动，`AIR → NIR → IR3 → PM4`，输出 macOS Metal bundle |
-| [UniXNU/AdrenoMetal](https://github.com/UniXNU/AdrenoMetal) ⭐35 | Metal API 前端与 metal2vulkan 转译（MIT） |
+| [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal) | **官方组织**维护：独立 Native Metal → Adreno 740 驱动，`AIR → NIR → IR3 → PM4`，输出 macOS Metal bundle |
+| [UniXNU/AdrenoMetal](https://github.com/UniXNU/AdrenoMetal) | Metal API 前端与 metal2vulkan 转译（MIT） |
 | [lenzhang/DirectMetal](https://github.com/lenzhang/DirectMetal) | 原生 Metal 3/4 驱动与 AIR-to-Adreno 编译器栈 |
-| [zus12873/NativeMetal](https://github.com/zus12873/NativeMetal) | 上面官方 `UniXNU/NativeMetal` 的个人镜像/分支（⭐0），建议直接用官方版 |
+| [zus12873/NativeMetal](https://github.com/zus12873/NativeMetal) | 上面官方 `UniXNU/NativeMetal` 的个人镜像/分支，建议直接用官方版 |
 
 ## 工具与周边
 
 | 项目 | 说明 |
 | --- | --- |
-| [yzddmr6/ErhaiStatus](https://github.com/yzddmr6/ErhaiStatus) ⭐21 | macOS 状态栏面板：整机功耗、温度、内存、网络、充电、自动旋转、切系统；`v1.2.1` |
-| [yzddmr6/GunyahVM](https://github.com/yzddmr6/GunyahVM) ⭐12 | 在高通 Gunyah 宿主上跑 Linux / Windows 虚拟机（GPL-2.0） |
+| [yzddmr6/ErhaiStatus](https://github.com/yzddmr6/ErhaiStatus) | macOS 状态栏面板：整机功耗、温度、内存、网络、充电、自动旋转、切系统 |
+| [yzddmr6/GunyahVM](https://github.com/yzddmr6/GunyahVM) | 在高通 Gunyah 宿主上跑 Linux / Windows 虚拟机（GPL-2.0） |
 | [yzddmr6/DarwinBoot](https://github.com/yzddmr6/DarwinBoot) | UniXNU 使用的 UEFI 引导器 |
-| [yzddmr6/onepluspad-2pro-mainline](https://github.com/yzddmr6/onepluspad-2pro-mainline) ⭐159 | 一加平板 2 Pro 主线 Linux / Ubuntu 桌面（三系统共存里的 Ubuntu 用它装） |
-| [yzddmr6/xiaomipad-8pro-mainline](https://github.com/yzddmr6/xiaomipad-8pro-mainline) ⭐94 | 小米平板 8 Pro 主线 Linux + Ubuntu |
+| [yzddmr6/onepluspad-2pro-mainline](https://github.com/yzddmr6/onepluspad-2pro-mainline) | 一加平板 2 Pro 主线 Linux / Ubuntu 桌面（三系统共存里的 Ubuntu 用它装） |
+| [yzddmr6/xiaomipad-8pro-mainline](https://github.com/yzddmr6/xiaomipad-8pro-mainline) | 小米平板 8 Pro 主线 Linux + Ubuntu |
 | [yzddmr6/apfsprogs](https://github.com/yzddmr6/apfsprogs) | 实验性 APFS 工具（Linux 侧） |
 
 ## 教程与资讯
@@ -149,7 +150,9 @@
 
 ## 能力边界
 
-以完成度最高的 [onepluspad-2pro-macos](https://github.com/yzddmr6/onepluspad-2pro-macos) 为例，以下**逐条来自其 README 的支持状态表**，不是转述社媒帖子。核实记录见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+以完成度最高的 [onepluspad-2pro-macos](https://github.com/yzddmr6/onepluspad-2pro-macos) 为例，以下**逐条来自其 README 的支持状态表**，不是转述社媒帖子。
+
+> ⚠️ 这一节是**上游能力的快照**，上游迭代很快，具体数值与支持范围**一律以上游仓库为准**。本节的作用是帮你快速判断「值不值得点开看」，不是权威清单。核实记录见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
 
 ### ✅ 已经能用
 
@@ -195,7 +198,7 @@
 
 **Note on "not a VM".** The tablet route runs XNU at EL1 on bare metal. The Snapdragon *laptop* route is different: [Snapintosh](https://github.com/Snapintosh/Snapintosh) is an **EL2 hypervisor** approach. So "none of these are virtual machines" does not hold for the laptop side.
 
-**Status is a moving target.** The flagship project went `v0.16.0` (Dec 25) → `v0.17.0` (Dec 26) → `v1.0.0` (Dec 27) → `v1.0.1` (Dec 29). Re-check before trusting any table here — run `python3 scripts/check.py` to re-verify all repos.
+**Status is a moving target.** This repository deliberately contains no star counts, version numbers or push dates — those change daily and would go stale. All dynamic metadata lives in [`data/projects.json`](data/projects.json), refreshed automatically every day by GitHub Actions. Run `python3 scripts/check.py` locally to re-verify on demand.
 
 ## Contributing
 

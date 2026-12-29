@@ -1,0 +1,43 @@
+name: refresh-data
+
+# 每天核实 data/projects.json 里的全部仓库，把 star / 推送日期 / 最新 release /
+# 许可证等动态字段刷新后提交回仓库。README 本身不写这些数字，避免过期。
+
+on:
+  schedule:
+    - cron: '23 3 * * *'   # 每天 03:23 UTC（北京时间 11:23）
+  workflow_dispatch:       # 允许手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 核实全部仓库并刷新数据
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/check.py --update
+
+      - name: 有变化则提交
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/projects.json
+          if git diff --staged --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "chore(ci): 自动刷新 data/projects.json"
+            git push
+          fi

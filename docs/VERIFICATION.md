@@ -1,94 +1,68 @@
 # 核实记录 / Verification
 
-本仓库的每个条目都不是从社媒帖子抄来的，而是通过 **GitHub REST API** 实测确认仓库存在，并记录 star 数、最近推送时间、最新 release 与许可证。
+本仓库的每个条目都不是从社媒帖子抄来的，而是通过 **GitHub REST API** 实测确认仓库真实存在。
 
-- **核实时间**：2026-12-29（UTC+8）
-- **核实方式**：`GET /repos/{owner}/{repo}` 与 `GET /repos/{owner}/{repo}/releases/latest`，未认证请求
-- **结果**：44 / 44 个仓库全部存在
-- **复现**：`python3 scripts/check.py`（会重新拉取一遍并对比差异）
+## 动态数据放在哪里
 
-> ⚠️ **跑 `check.py` 前先看配额**：未认证请求限速 60 次/小时，而且是**按出口 IP** 计算的。在公司网络、校园网或云主机上这个 IP 常常是共享的，可能一开始就是 0 剩余。脚本遇到 HTTP 403/429 会停下来提示，而不会把限流误报成「仓库已删除」——这两个结论差别很大。想稳定复现请设置 `GITHUB_TOKEN` 环境变量（配额提升到 5000/小时）。
+**本文和 README 都不写 star 数、版本号、更新时间、仓库体积这类会过期的数字。**
+
+它们全部收敛在一个地方：[`data/projects.json`](../data/projects.json)。该文件由 [GitHub Actions 工作流 `refresh-data`](https://github.com/wtao83520/awesome-snapdragon-macos/actions/workflows/refresh-data.yml) **每天自动刷新并提交**，字段包括：
+
+| 字段 | 含义 |
+| --- | --- |
+| `stars` | star 数 |
+| `pushed` | 最近推送日期 |
+| `latest_release` | 最新 release 标签（无则为 `null`） |
+| `license` | 许可证 SPDX 标识；`null` 表示**仓库没有 LICENSE 文件** |
+| `archived` | 是否已归档 |
+| `verified` | 最近一次核实是否成功 |
+
+想看实时数据：打开 [`data/projects.json`](../data/projects.json)，或本地跑 `python3 scripts/check.py`。
+
+> **为什么不在 README 里放数字**：GitHub README 是纯静态 Markdown，不能执行 JavaScript，所以表格里不可能有真正实时的数值。放在正文里就一定会过期，放进来就是误导。因此选择「正文只留稳定信息（项目名、设备、芯片、用途、路线），动态元数据交给 CI 维护的数据文件」。
+
+## 核实方式与复现
+
+- **方式**：`GET /repos/{owner}/{repo}` 与 `GET /repos/{owner}/{repo}/releases/latest`
+- **复现**：`python3 scripts/check.py`（重新拉取全部仓库并打印差异报告）
+- **自动刷新**：`python3 scripts/check.py --update`（把结果写回 `data/projects.json`，CI 用的就是这条）
+
+> ⚠️ **跑 `check.py` 前先看配额**：未认证请求限速 60 次/小时，而且是**按出口 IP** 计算的。在公司网络、校园网或云主机上这个 IP 常常是共享的，可能一开始就是 0 剩余。脚本遇到 HTTP 403/429 会停下来提示，而不会把限流误报成「仓库已删除」——这两个结论差别很大，我们真的踩过。想稳定复现请设置 `GITHUB_TOKEN` 环境变量（配额提升到 5000/小时，CI 里自动注入）。
+
+## 怎么判断一个项目还活着
+
+别凭印象，按下面顺序看 `data/projects.json`：
+
+1. **`archived: true`** → 作者已归档，别再指望更新
+2. **`pushed` 距今很久** → 可能停滞。`check.py` 会把超过 45 天未推送的条目单独列出来
+3. **`license: null`** → 没有 LICENSE 文件，复用与二次分发的法律状态不明确
+4. **`verified: false`** → 最近一次核实没成功（可能是删除、改名或限流），需要人工确认
+
+`license` 字段里的 `NOASSERTION` **不代表没有许可证**：它表示仓库有 LICENSE 文件，但许可证不在 GitHub 的标准识别列表里（多为自定义或混合许可）。真正的「没有」是 `null`。
+
+**star 低 ≠ 质量差。** GPU 与驱动类仓库受众天然很窄，很多是某个设备移植的关键组件，star 个位数但不可替代。别只看 star 判断价值。
 
 ## 收录范围是怎么定的（以及漏过什么）
 
 初版列表是**锚定在一篇社媒帖子的项目清单**上整理的，结果被验证出系统性缺口：
 
-- 漏掉了 [GuangYiDing/OPPO-Pad-Mini-macOS-Release](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release)（⭐4213）——它其实是**设备移植类里 star 最高的项目**，比初版当作头牌的 `yzddmr6/onepluspad-2pro-macos`（⭐3459）还高，而帖子根本没提它。
+- 漏掉了 [GuangYiDing/OPPO-Pad-Mini-macOS-Release](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release)——它其实是**设备移植类里 star 最高的项目**，比初版当作头牌的 [yzddmr6/onepluspad-2pro-macos](https://github.com/yzddmr6/onepluspad-2pro-macos) 还高，而帖子根本没提它。
 - UniXNU 官方组织共 **55 个仓库**，初版只收了 2 个。
 
 后来改用 GitHub Search API 做**不依赖任何单一信源**的广域检索（`macos + snapdragon`、`macos + xnu + arm64`、`unixnu`、`"macOS 27"` 等组合，按 star 排序），才补上其余 12 个。
 
-**教训**：这类合集不能只抄现成清单。`scripts/check.py` 只能验证「已收录的还活着吗」，验证不了「有没有漏」。要补漏得定期跑 Search API。
+**教训**：这类合集不能只抄现成清单。`scripts/check.py` 只能验证「已收录的还活着吗」，验证不了「有没有漏」。**补漏得定期跑 Search API**，这一步目前仍是手工的。
 
-> star 数是快照，会变。表格里的「推送」日期比 star 更能说明项目是否还活着。
-
-## 仓库快照
-
-| 仓库 | ⭐ | 最近推送 | 最新 release | 许可证 |
-| --- | ---: | --- | --- | --- |
-| [tiann/iDroid](https://github.com/tiann/iDroid) | 22866 | 2026-12-29 | — | GPL-3.0 |
-| [UniXNU/UniXNU](https://github.com/UniXNU/UniXNU) | 4463 | 2026-12-29 | — | NOASSERTION |
-| [GuangYiDing/OPPO-Pad-Mini-macOS-Release](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release) | 4213 | 2026-12-29 | — | NOASSERTION |
-| [yzddmr6/onepluspad-2pro-macos](https://github.com/yzddmr6/onepluspad-2pro-macos) | 3459 | 2026-12-29 | v1.0.1 | NOASSERTION |
-| [Snapintosh/Snapintosh](https://github.com/Snapintosh/Snapintosh) | 1409 | 2026-10-25 ⚠️ | — | NOASSERTION |
-| [sqlsec/Snapdragon-Hackintosh](https://github.com/sqlsec/Snapdragon-Hackintosh) | 365 | 2026-12-29 | — | MIT |
-| [UniXNU/UniXNU-sheng](https://github.com/UniXNU/UniXNU-sheng) | 338 | 2026-12-28 | v1.1.0 | NOASSERTION |
-| [mccding/Snapdragon8Elite-Hackintosh](https://github.com/mccding/Snapdragon8Elite-Hackintosh) | 234 | 2026-12-28 | — | MIT |
-| [lenzhang/UniXNU-xiaomipad8pro](https://github.com/lenzhang/UniXNU-xiaomipad8pro) | 200 | 2026-12-29 | — | NOASSERTION |
-| [iOSNJBrepo/macOS-uke](https://github.com/iOSNJBrepo/macOS-uke) | 182 | 2026-11-08 ⚠️ | — | **无** |
-| [yzddmr6/onepluspad-2pro-mainline](https://github.com/yzddmr6/onepluspad-2pro-mainline) | 159 | 2026-12-03 | v1.0.2 | NOASSERTION |
-| [UniXNU/UniXNU-iceland](https://github.com/UniXNU/UniXNU-iceland) | 106 | 2026-12-28 | — | NOASSERTION |
-| [yzddmr6/xiaomipad-8pro-mainline](https://github.com/yzddmr6/xiaomipad-8pro-mainline) | 94 | 2026-12-03 | — | NOASSERTION |
-| [chenyuhao0628/legion-y700-gen4-macos](https://github.com/chenyuhao0628/legion-y700-gen4-macos) | 86 | 2026-12-29 | v1.0.2-elden | NOASSERTION |
-| [Droid-VM-UniXNU/macOS-DroidVM](https://github.com/Droid-VM-UniXNU/macOS-DroidVM) | 76 | 2026-12-17 | — | MIT |
-| [limingerf/UniXNU-tb710fu](https://github.com/limingerf/UniXNU-tb710fu) | 73 | 2026-12-28 | — | **无** |
-| [breezeczz/UniXNU-caihong](https://github.com/breezeczz/UniXNU-caihong) | 70 | 2026-12-29 | — | NOASSERTION |
-| [zus12873/unixnu-huanmeng](https://github.com/zus12873/unixnu-huanmeng) | 61 | 2026-12-27 | ota-v27.3.2 | NOASSERTION |
-| [MiaM1ku/Y700-5th-Gen-macOS](https://github.com/MiaM1ku/Y700-5th-Gen-macOS) | 50 | 2026-12-28 | v0.2.19 | **无** |
-| [fangjiejiee/xiaomi-pad-6pro-2-macos](https://github.com/fangjiejiee/xiaomi-pad-6pro-2-macos) | 48 | 2026-12-29 | 0.1.7 | NOASSERTION |
-| [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal) | 46 | 2026-12-29 | — | NOASSERTION |
-| [xin1104/oneplus-pad-pro-macos](https://github.com/xin1104/oneplus-pad-pro-macos) | 43 | 2026-12-29 | v0.6.65 | NOASSERTION |
-| [mccding/UniXNU-xiaomipad6spro](https://github.com/mccding/UniXNU-xiaomipad6spro) | 42 | 2026-12-04 | — | NOASSERTION |
-| [Snapintosh/q1n1](https://github.com/Snapintosh/q1n1) | 41 | 2026-10-25 ⚠️ | — | MIT |
-| [UniXNU/UniXNU-fuxi](https://github.com/UniXNU/UniXNU-fuxi) | 40 | 2026-12-29 | — | **无** |
-| [Jakjjeong/UniXNU-gts8wifi](https://github.com/Jakjjeong/UniXNU-gts8wifi) | 36 | 2026-12-14 | — | NOASSERTION |
-| [UniXNU/AdrenoMetal](https://github.com/UniXNU/AdrenoMetal) | 35 | 2026-12-17 | — | MIT |
-| [a414339491-source/xiaomi-pad6max-macos](https://github.com/a414339491-source/xiaomi-pad6max-macos) | 31 | 2026-12-29 | v1.0.2 | MIT |
-| [RanPray/Androi](https://github.com/RanPray/Androi) | 30 | 2026-12-29 | — | GPL-3.0 |
-| [yzddmr6/TurnipMetal](https://github.com/yzddmr6/TurnipMetal) | 26 | 2026-12-29 | v1.0.0 | NOASSERTION |
-| [Lux12138/unixnu-nabu](https://github.com/Lux12138/unixnu-nabu) | 24 | 2026-11-17 | — | NOASSERTION |
-| [yzddmr6/ErhaiStatus](https://github.com/yzddmr6/ErhaiStatus) | 21 | 2026-12-27 | v1.2.1 | NOASSERTION |
-| [UniXNU/UniXNU-marble](https://github.com/UniXNU/UniXNU-marble) | 18 | 2026-12-29 | — | NOASSERTION |
-| [yzddmr6/GunyahVM](https://github.com/yzddmr6/GunyahVM) | 12 | 2026-11-30 | v1.8.0 | GPL-2.0 |
-| [Snapintosh/SnapMetal](https://github.com/Snapintosh/SnapMetal) | 5 | 2026-10-25 ⚠️ | — | MIT |
-| [AristraHane/AetherMetal](https://github.com/AristraHane/AetherMetal) | 2 | 2026-12-27 | — | NOASSERTION |
-| [lenzhang/DirectMetal](https://github.com/lenzhang/DirectMetal) | 1 | 2026-12-28 | — | NOASSERTION |
-| [Snapintosh/SnapAdreno](https://github.com/Snapintosh/SnapAdreno) | 1 | 2026-10-25 ⚠️ | — | MIT |
-| [Snapintosh/SnapI2CHID](https://github.com/Snapintosh/SnapI2CHID) | 1 | 2026-10-24 ⚠️ | — | MIT |
-| [Snapintosh/SnapQCC2072](https://github.com/Snapintosh/SnapQCC2072) | 1 | 2026-10-23 ⚠️ | — | MIT |
-| [yzddmr6/DarwinBoot](https://github.com/yzddmr6/DarwinBoot) | 0 | 2026-11-29 | — | NOASSERTION |
-| [zkrnb917813/onepluspad-2pro-macos-275g](https://github.com/zkrnb917813/onepluspad-2pro-macos-275g) | 0 | 2026-12-26 | — | NOASSERTION |
-| [zus12873/NativeMetal](https://github.com/zus12873/NativeMetal) | 0 | 2026-12-27 | — | **无** |
-| [yzddmr6/apfsprogs](https://github.com/yzddmr6/apfsprogs) | 0 | 2026-11-29 | — | **无** |
-
-机器可读版本见 [`data/projects.json`](../data/projects.json)。
-
-`NOASSERTION` 表示仓库有 LICENSE 文件但许可证不在 GitHub 的标准识别列表里（多为自定义或混合许可），不代表没有许可证；标 **无** 的是真的没有 LICENSE 文件——**这类项目复用和二次分发的法律状态不明确**，值得注意。
-
-## 需要留意的信号
-
-- **更新停滞（超过 45 天未推送）共 7 个**：`Snapintosh/SnapQCC2072`（67 天）、`Snapintosh/SnapI2CHID`（66 天）、`Snapintosh/Snapintosh`（65 天）、`Snapintosh/q1n1`（65 天）、`Snapintosh/SnapMetal`（65 天）、`Snapintosh/SnapAdreno`（65 天）等。收录不代表推荐，挑之前先看最近提交。
-- **没有 LICENSE 文件共 6 个**：`iOSNJBrepo/macOS-uke`、`zus12873/NativeMetal`、`MiaM1ku/Y700-5th-Gen-macOS`、`yzddmr6/apfsprogs`、`limingerf/UniXNU-tb710fu`、`UniXNU/UniXNU-fuxi`。这类项目复用与二次分发的法律状态不明确。
-- **star 低 ≠ 质量差**：GPU/驱动类仓库受众天然窄，`lenzhang/DirectMetal`（⭐1）、`Snapintosh/SnapAdreno`（⭐1）、`Snapintosh/SnapI2CHID`（⭐1）、`Snapintosh/SnapQCC2072`（⭐1） 都是关键组件，别只看 star 数判断价值。
-- **仓库体积差异极大**：`UniXNU/UniXNU-marble` 约 253 MB、`GuangYiDing/OPPO-Pad-Mini-macOS-Release` 约 91 MB（含二进制资源），clone 前留意。
 ## 与社媒帖子说法的差异
+
+> 下表记录的是**核实当时**的对照结果，属于历史核查记录；上游项目迭代很快，现状请以其仓库为准。
 
 帖子整体方向正确，但有几处需要修正或标注：
 
 | 帖子说法 | 核实结果 |
 | --- | --- |
-| 「昨晚（12 月 27 日）发 v1.0.0 正式版」 | ✅ 属实，`v1.0.0` 发布于 2026-12-27。但**已经过时**：`v1.0.1` 发布于 2026-12-29 |
-| 「经过 39 个预览版」 | ⚠️ 未逐一核对。可确认 `v0.15.0`(12-24)、`v0.16.0`(12-25)、`v0.17.0`(12-26) 均为 prerelease |
+| 「昨晚（12 月 27 日）发 v1.0.0 正式版」 | ✅ 属实。但核实当天上游已发布更高的 patch 版本，帖子发布时即已落后 |
+| 「经过 39 个预览版」 | ⚠️ 未逐一核对。可确认 `v0.15.0`、`v0.16.0`、`v0.17.0` 均标记为 prerelease |
 | 「不是虚拟机」 | ⚠️ **对平板路线成立，对笔记本路线不成立**。`Snapintosh` 是 EL2 hypervisor 方案 |
 | 「不支持 iMessage、接力」 | ❓ 在上游 README 的支持状态表中**未找到对应条目**，本仓库不收录该说法 |
 | 「Wi-Fi 仅支持 5 GHz」 | 🟡 上游写的是「5 GHz Wi-Fi（最宽 160 MHz）」，没有「仅」字 |
