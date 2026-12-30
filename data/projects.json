@@ -1,6 +1,6 @@
 {
   "source": "GitHub REST API",
-  "count": 46,
+  "count": 48,
   "projects": [
     {
       "repo": "UniXNU/UniXNU",
@@ -645,6 +645,34 @@
       "latest_release": null,
       "verified": true,
       "description": "UniXNU device support for the Xiaomi MIX Fold 2 (zizhan, SM8475): iPadOS 18.7.10 on the inner screen with touch and Adreno 730 rendering. Derived from UniXNU-pong."
+    },
+    {
+      "repo": "TongHuaQWQ/UniXNU-uke-macOS",
+      "url": "https://github.com/TongHuaQWQ/UniXNU-uke-macOS",
+      "category": "tablet",
+      "note": "小米平板 7 / POCO Pad X1（uke，SM7675 / Adreno 732）原生 16 KiB macOS 27.3，走 UniXNU",
+      "stars": 26,
+      "pushed": "2026-12-30",
+      "language": "C++",
+      "license": "NOASSERTION",
+      "archived": false,
+      "latest_release": "v1.1.0",
+      "verified": true,
+      "description": "Native 16 KiB macOS 27.3 on Xiaomi Pad 7 / POCO Pad X1 (uke, SM7675 / Adreno 732) powered by UniXNU"
+    },
+    {
+      "repo": "Nothing1024/y700-gen3-macos",
+      "url": "https://github.com/Nothing1024/y700-gen3-macos",
+      "category": "tablet",
+      "note": "拯救者 Y700 三代（TB321FU / SM8650P）macOS 27.3（arm64e）板级移植，基于 UniXNU",
+      "stars": 18,
+      "pushed": "2026-12-30",
+      "language": "C++",
+      "license": "NOASSERTION",
+      "archived": false,
+      "latest_release": null,
+      "verified": true,
+      "description": "macOS 27.3 (arm64e) board port for Lenovo Legion Y700 Gen 3 (TB321FU / SM8650P) based on UniXNU"
     }
   ],
   "verified": 46

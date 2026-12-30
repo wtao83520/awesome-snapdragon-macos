@@ -69,6 +69,7 @@
 | [mccding/Snapdragon8Elite-Hackintosh](https://github.com/mccding/Snapdragon8Elite-Hackintosh) | 小米平板 8 Pro（SM8750） | 零转译 Metal 管线：`Metal(AIR) → NIR → IR3 → PM4` 直编，脱离 Turnip/Vulkan；120 Hz、完整蓝牙、AirDrop |
 | [lenzhang/UniXNU-xiaomipad8pro](https://github.com/lenzhang/UniXNU-xiaomipad8pro) | 小米平板 8 Pro | 见[底层框架](#底层框架) |
 | [iOSNJBrepo/macOS-uke](https://github.com/iOSNJBrepo/macOS-uke) | 小米平板 7（`uke`，SM7675） | macOS-uke 路线 |
+| [TongHuaQWQ/UniXNU-uke-macOS](https://github.com/TongHuaQWQ/UniXNU-uke-macOS) | 小米平板 7 / POCO Pad X1（`uke`，SM7675 / Adreno 732） | 原生 16 KiB 页 macOS 27.3，走 UniXNU；与上一行是**同一机器的两条路线** |
 | [zus12873/unixnu-huanmeng](https://github.com/zus12873/unixnu-huanmeng) | 小米平板 6S Pro | macOS 27.3 bring-up 工作区、文档、脚本与多仓库工具 |
 | [mccding/UniXNU-xiaomipad6spro](https://github.com/mccding/UniXNU-xiaomipad6spro) | 小米平板 6S Pro（sheng，SM8550） | 三系统持久冷启动：macOS / Debian / HyperOS |
 | [a414339491-source/xiaomi-pad6max-macos](https://github.com/a414339491-source/xiaomi-pad6max-macos) | 小米平板 6 Max 14 | 裸金属 macOS 27.3（UniXNU / XNU 12377） |
@@ -81,6 +82,7 @@
 | --- | --- | --- |
 | [chenyuhao0628/legion-y700-gen4-macos](https://github.com/chenyuhao0628/legion-y700-gen4-macos) | 拯救者 Y700 四代（TB322FC） | **免解 Bootloader、保留原厂绿锁**，一键无损回安卓；Mac 或 Linux/WSL2 可直接用预编译套装组装，免 Docker/Xcode/KDK |
 | [MiaM1ku/Y700-5th-Gen-macOS](https://github.com/MiaM1ku/Y700-5th-Gen-macOS) | 拯救者 Y700 五代 | 裸金属 macOS 27.3 |
+| [Nothing1024/y700-gen3-macos](https://github.com/Nothing1024/y700-gen3-macos) | 拯救者 Y700 三代（TB321FU / SM8650P） | macOS 27.3（arm64e）板级移植，基于 UniXNU |
 
 ### 其他品牌
 
